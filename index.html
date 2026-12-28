@@ -655,7 +655,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // اتصال به پروژه Supabase
+    // Supabase project connection (publishable key is intended for browser use).
     const SUPABASE_URL = "https://aetwdhhwfjwtmyhlhnrr.supabase.co";
     const SUPABASE_KEY = "sb_publishable_S_3aXsmUTPxk-DXNvxUABQ_ptPAQr2Y";
 
@@ -689,36 +689,7 @@
       }
       return result;
     }
-
-    async function testSupabaseConnection() {
-      try {
-        const result = await radobadalRequest("me");
-        console.log("SUPABASE CONNECTED:", result);
-        console.log("اتصال Supabase موفق بود.");
-      } catch (error) {
-        console.error("SUPABASE ERROR:", error);
-        console.error("خطا در اتصال: " + error.message);
-      }
-    }
-
-    const sampleAds = [
-      {id:1,title:'اجاره سویت',category:'املاک',price:100000,pricePrefix:'از',city:'دزفول',time:'لحظاتی پیش',emoji:'🏠',photoCount:0,extra:'۱ اتاق، تا ۳ نفر',promo:'پله شده',desc:'سوئیت تمیز و مرتب، مناسب اقامت کوتاه‌مدت.',image:'./demo-images/suite.webp'},
-      {id:2,title:'تلویزیون',category:'کالای دیجیتال',price:4000000,city:'اردبیل',time:'لحظاتی پیش',emoji:'📺',photoCount:0,extra:'در حد نو',desc:'تلویزیون سالم و تمیز، امکان تست حضوری.',image:'./demo-images/tv.webp'},
-      {id:3,title:'کلاه کاسکت',category:'وسایل نقلیه',price:1500000,city:'زاهدان',time:'لحظاتی پیش',emoji:'🪖',photoCount:0,extra:'',desc:'کلاه کاسکت سالم و کم‌کارکرد.',image:'./demo-images/helmet.webp'},
-      {id:4,title:'شمال هروی / ۱۳۵متر ۳خواب / فول امکانات',category:'املاک',price:74000000000,city:'تهران',time:'امروز',emoji:'🏠',photoCount:0,extra:'',seller:'آژانس املاک بزرگ ماکان',desc:'واحد مسکونی با امکانات کامل.',image:'./demo-images/livingroom.webp'},
-      {id:5,title:'۱۱۸متر ۱۰ساله پیامبر مرکزی',category:'املاک',price:52500000000,city:'تهران',time:'امروز',emoji:'🏢',photoCount:0,extra:'',seller:'دپارتمان املاک دیار',desc:'آپارتمان در موقعیت مرکزی تهران.',image:'./demo-images/lobby.webp'},
-      {id:6,title:'فاز ۱۱ پردیس طبقه ۸ جنوبی غرق نور کلید عرصه تسویه',category:'املاک',price:9000000000,city:'پردیس',time:'لحظاتی پیش',emoji:'🌆',photoCount:0,extra:'',promo:'نردبان شده',desc:'واحد مسکونی با چشم‌انداز باز.',image:'./demo-images/building.webp'},
-      {id:7,title:'دلر هیلتی بتن کن 7 کیلویی',category:'تجهیزات و صنعتی',price:17500000,city:'تهران',time:'لحظاتی پیش',emoji:'🧰',photoCount:0,extra:'در حد نو',desc:'دریل بتن‌کن با لوازم جانبی.',image:'./demo-images/tool.webp'},
-      {id:8,title:'۲۰۷ پانوراما',category:'وسایل نقلیه',price:3540000000,city:'مشهد',time:'لحظاتی پیش',emoji:'🚘',photoCount:0,extra:'۰ کیلومتر',desc:'خودروی سالم و آماده بازدید.',image:'./demo-images/car.webp'},
-      {id:9,title:'فنچ زیرا',category:'سرگرمی و فراغت',price:10000000,city:'بندر ماهشهر',time:'لحظاتی پیش',emoji:'🐦',photoCount:0,extra:'',desc:'فنچ و قفس تمیز و سالم.',image:'./demo-images/bird.webp'},
-      {id:10,title:'سامسونگ a 51 تمیز',category:'کالای دیجیتال',price:33000000,city:'مشهد',time:'لحظاتی پیش',emoji:'📱',photoCount:2,extra:'کارکرده',desc:'گوشی سالم و تمیز.'},
-      {id:11,title:'خانه',category:'املاک',price:5500000000,city:'سمیرم',time:'لحظاتی پیش',emoji:'🏡',photoCount:3,extra:'',promo:'نردبان شده',desc:'ملک مسکونی برای فروش.'},
-      {id:12,title:'آپارتمان ۷۸ متری / فاز سه / سند / پارکینگ سندی',category:'املاک',price:9700000000,city:'اندیشه',time:'امروز',emoji:'🏢',photoCount:3,extra:'',seller:'املاک بزرگ سیناگروه',desc:'آپارتمان دارای سند و پارکینگ.'},
-      {id:13,title:'کوییک R سفیدمشکی پارس خودرویی',category:'وسایل نقلیه',price:1650000000,city:'قرچک',time:'لحظاتی پیش',emoji:'🚗',photoCount:13,extra:'۸۲,۰۰۰ کیلومتر',desc:'خودروی تمیز با کارکرد ۸۲ هزار کیلومتر.'},
-      {id:14,title:'برنج هاشمی معطر و مجلسی',category:'خانه و آشپزخانه',price:410000,city:'زنجان',time:'لحظاتی پیش',emoji:'🌾',photoCount:1,extra:'فروشگاه · ارسال از زنجان',promo:'نردبان شده',desc:'برنج هاشمی معطر و مجلسی.'},
-      {id:15,title:'مبل راحتی',category:'خانه و آشپزخانه',price:20000000,city:'شادگان',time:'لحظاتی پیش',emoji:'🛋️',photoCount:1,extra:'کارکرده',desc:'مبل راحتی کارکرده.'}
-    ];
-    let ads = JSON.parse(localStorage.getItem('bazaar_ads_v3') || 'null') || sampleAds;
+    let ads = [];
     let favorites = JSON.parse(localStorage.getItem('bazaar_favs_v3') || '[]');
     let activeCat = 'همه';
     let tab = 'home';
@@ -727,7 +698,7 @@
     const $ = id => document.getElementById(id);
     const money = n => Number(n) === 0 ? 'توافقی' : Number(n).toLocaleString('fa-IR') + ' تومان';
     function save() {
-      localStorage.setItem('bazaar_ads_v3', JSON.stringify(ads));
+      // Ads are stored in Supabase; only UI preferences remain local for now.
       localStorage.setItem('bazaar_favs_v3', JSON.stringify(favorites));
       localStorage.setItem('bazaar_city_v3', currentCity);
     }
@@ -772,6 +743,44 @@
       $('cityLabel').textContent = currentCity;
       $('neighborhoodLabel').textContent = neighborhood === 'all' ? 'انتخاب' : neighborhood;
     }
+    async function loadAds() {
+      try {
+        const result = await radobadalRequest("get_ads");
+        const rows = Array.isArray(result.ads) ? result.ads : [];
+
+        ads = rows.map(row => {
+          const createdAt = row.created_at ? new Date(row.created_at) : new Date();
+          const isToday = !Number.isNaN(createdAt.getTime()) &&
+            createdAt.toDateString() === new Date().toDateString();
+
+          return {
+            id: Number(row.id),
+            title: row.title || "بدون عنوان",
+            category: row.category || "",
+            price: Number(row.price || 0),
+            city: row.city || "",
+            phone: row.phone || "",
+            desc: row.description || "",
+            seller: row.seller_name || "",
+            image: row.image_url || "",
+            photoCount: row.image_url ? 1 : 0,
+            emoji: "📦",
+            extra: "",
+            promo: "",
+            time: isToday ? "امروز" : "لحظاتی پیش"
+          };
+        });
+
+        render();
+        console.log("ADS LOADED FROM SUPABASE:", ads.length);
+      } catch (error) {
+        ads = [];
+        render();
+        console.error("GET ADS ERROR:", error);
+        toast("دریافت آگهی‌ها ناموفق بود: " + error.message);
+      }
+    }
+
     function toast(message) {
       $('toast').textContent = message;
       $('toast').classList.add('show');
@@ -843,10 +852,51 @@
       reader.onload = () => { selectedImage = reader.result; $('imageName').textContent = 'تصویر انتخاب شد: ' + file.name; };
       reader.readAsDataURL(file);
     };
-    $('adForm').onsubmit = e => {
+    $('adForm').onsubmit = async e => {
       e.preventDefault();
-      const ad = {id:Date.now(),title:$('adTitle').value.trim(),category:$('adCategory').value,price:Number($('adPrice').value),city:$('adCity').value.trim() || 'سوسنگرد',phone:$('adPhone').value.trim(),desc:$('adDesc').value.trim(),image:selectedImage,emoji:'📦',photoCount:selectedImage ? 1 : 0,time:'لحظاتی پیش'};
-      ads.unshift(ad); save(); render(); e.target.reset(); $('adCity').value = 'سوسنگرد'; selectedImage = ''; $('imageName').textContent = ''; closeForm(); toast('آگهی در این دستگاه ثبت شد.');
+
+      // Image upload is not yet implemented in the current Edge Function.
+      if (selectedImage) {
+        toast("آپلود تصویر هنوز فعال نشده است؛ فعلاً آگهی را بدون تصویر ثبت کن.");
+        return;
+      }
+
+      const form = e.currentTarget;
+      const submitButton = form.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      submitButton.textContent = "در حال ثبت...";
+
+      try {
+        const adData = {
+          title: $('adTitle').value.trim(),
+          category: $('adCategory').value,
+          price: Number($('adPrice').value),
+          city: $('adCity').value.trim() || "سوسنگرد",
+          phone: $('adPhone').value.trim(),
+          description: $('adDesc').value.trim()
+        };
+
+        const result = await radobadalRequest("create_ad", adData);
+
+        form.reset();
+        $('adCity').value = "سوسنگرد";
+        selectedImage = "";
+        $('imageName').textContent = "";
+        closeForm();
+
+        toast(result.message || "آگهی ثبت شد و در انتظار بررسی است.");
+        console.log("AD CREATED IN SUPABASE:", result.ad);
+
+        // The API returns only active listings. A newly submitted pending ad
+        // will appear publicly after an administrator approves it.
+        await loadAds();
+      } catch (error) {
+        console.error("CREATE AD ERROR:", error);
+        toast("ثبت آگهی ناموفق بود: " + error.message);
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "ثبت آگهی";
+      }
     };
     document.querySelectorAll('.bottom-nav button[data-tab]').forEach(button => button.onclick = () => {
       tab = button.dataset.tab;
@@ -871,9 +921,11 @@
     if (window.Telegram?.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
-      testSupabaseConnection();
+      loadAds();
+    } else {
+      render();
+      console.info("Radobadal ads load inside Telegram Mini App, where initData is available.");
     }
-    render();
   </script>
 </body>
 </html>
