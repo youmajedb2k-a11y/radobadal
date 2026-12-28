@@ -665,20 +665,34 @@
         throw new Error("اطلاعات تلگرام پیدا نشد. برنامه را از داخل تلگرام باز کن.");
       }
 
-      const response = await fetch(`${SUPABASE_URL}/functions/v1/radobadal-api`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_KEY
-        },
-        body: JSON.stringify({ action, initData, ...extra })
-      });
+      let response;
+      try {
+        response = await fetch(`${SUPABASE_URL}/functions/v1/radobadal-api`, {
+          method: "POST",
+          mode: "cors",
+          cache: "no-store",
+          credentials: "omit",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`
+          },
+          body: JSON.stringify({ action, initData, ...extra })
+        });
+      } catch (networkError) {
+        console.error(`RADOBADAL NETWORK ERROR (${action}):`, networkError);
+        throw new Error(
+          "ارتباط مرورگر با سرور برقرار نشد. این خطا قبل از دریافت پاسخ رخ داده و معمولاً به CORS، آدرس تابع، شبکه یا تنظیمات Gateway مربوط است. جزئیات را در Console مرورگر بررسی کن."
+        );
+      }
 
       let result;
       try {
         result = await response.json();
       } catch {
-        throw new Error(`پاسخ سرور قابل خواندن نیست (HTTP ${response.status}).`);
+        const responseText = await response.text().catch(() => "");
+        console.error("RADOBADAL NON-JSON RESPONSE:", response.status, responseText);
+        throw new Error(`پاسخ سرور JSON معتبر نبود (HTTP ${response.status}).`);
       }
 
       if (!response.ok) {
@@ -846,7 +860,8 @@
     $('formOverlay').addEventListener('click', e => { if (e.target === $('formOverlay')) closeForm(); });
     $('detailOverlay').addEventListener('click', e => { if (e.target === $('detailOverlay')) $('detailOverlay').classList.remove('show'); });
     $('adImage').onchange = e => {
-      const file = e.target.files[0]; if (!file) return;
+      const file = e.target.files[0];
+      if (!file) { selectedImage = ''; $('imageName').textContent = ''; return; }
       if (file.size > 2 * 1024 * 1024) { toast('حجم تصویر باید کمتر از ۲ مگابایت باشد.'); e.target.value = ''; return; }
       const reader = new FileReader();
       reader.onload = () => { selectedImage = reader.result; $('imageName').textContent = 'تصویر انتخاب شد: ' + file.name; };
