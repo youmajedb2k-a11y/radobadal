@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" id="themeColorMeta" />
+  <meta name="description" content="رد و بدل؛ خرید و فروش و آگهی‌های نو و دست‌دوم" />
+  <title>رد و بدل | نیازمندی‌ها و آگهی‌ها</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    /* فونت مرجع Divar؛ فایل فونت به پروژه کپی نمی‌شود و از CDN رسمیِ ارجاع‌شده در نمونه بارگذاری می‌شود. */
+    @font-face {
+      font-family: "IRANSans";
+      src: url("https://s100.divarcdn.com/web-assets/2026/12/IRANSansWeb.d9b1a4d0.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IRANSans";
+      src: url("https://s100.divarcdn.com/web-assets/2026/12/IRANSansWeb_Medium.11ab3968.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IRANSans";
+      src: url("https://s100.divarcdn.com/web-assets/2026/12/IRANSansWeb_Bold.732952bc.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IRANSans";
+      src: url("https://s100.divarcdn.com/web-assets/2026/12/IRANSansWeb_Light.f7d99246.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 300;
+      font-display: swap;
+    }
+    :root {
+      --red: #c32e2e;
+      --red-hover: #ad2424;
+      --ink: #24242b;
+      --muted: #777781;
+      --line: #e1e1e6;
+      --soft: #f5f5f6;
+      --font: "IRANSans", Tahoma, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      padding-bottom: 0;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .topbar {
+      height: 64px;
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      background: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      width: min(1440px, 100%);
+      height: 64px;
+      padding: 0 16px;
+      gap: 24px;
+      direction: ltr;
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex: 0 0 auto;
+      direction: ltr;
+    }
+    .post-button {
+      height: 40px;
+      min-width: 88px;
+      padding: 0 16px;
+      color: #fff;
+      background: var(--red);
+      border: 0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .post-button:hover, .primary:hover { background: var(--red-hover); }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #555761;
+      background: transparent;
+      border: 0;
+      padding: 8px 0;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 400;
+    }
+    .nav-link svg, .top-right svg, .search-icon { width: 20px; height: 20px; stroke: #70717c; fill: none; stroke-width: 1.8; }
+    .top-search {
+      height: 40px;
+      min-width: 220px;
+      max-width: 480px;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: 8px;
+      padding: 0 12px;
+      background: #f4f4f5;
+      border: 1px solid #f0f0f1;
+      border-radius: 4px;
+      direction: rtl;
+    }
+    .top-search input, .mobile-search input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-search input::placeholder, .mobile-search input::placeholder { color: #767780; opacity: 1; }
+    .top-right {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 18px;
+      margin-left: 0;
+      direction: rtl;
+    }
+    .top-right-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 0;
+      padding: 7px 0;
+      color: #42434b;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .top-divider { width: 1px; height: 28px; background: #dedee3; }
+    .brand {
+      color: #a62626;
+      font-size: 29px;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mobile-search { display: none; }
+
+    .page-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 16px;
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 32px 16px 48px;
+      direction: ltr;
+      align-items: start;
+    }
+    .main-content { min-width: 0; direction: rtl; }
+    .main-heading {
+      margin: 0 0 16px;
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      direction: rtl;
+    }
+    .main-heading h1 {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.75;
+      font-weight: 400;
+      color: #71717a;
+      text-align: left;
+    }
+    .listing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      direction: rtl;
+    }
+    .listing-card {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 16px;
+      min-width: 0;
+      min-height: 168px;
+      height: 168px;
+      padding: 12px;
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      background: #fff;
+      direction: ltr;
+      cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .listing-card:hover {
+      border-color: #c9c9d0;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+    .photo {
+      position: relative;
+      flex: 0 0 136px;
+      width: 136px;
+      height: 142px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #eeeeef;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo img.contain-image { object-fit: contain; background: #f1f1f2; }
+    .photo-placeholder {
+      width: 100%; height: 100%; display: grid; place-items: center;
+      color: #8a8b92; font-size: 38px;
+      background: linear-gradient(145deg,#f0f0f1,#e2e2e4);
+    }
+    .photo-count {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      color: #fff;
+      background: rgba(35,36,40,.78);
+      border-radius: 7px;
+      font-size: 10px;
+      line-height: 1.2;
+    }
+    .photo-count svg { width: 14px; height: 14px; stroke: #fff; fill: none; stroke-width: 1.8; }
+    .listing-info {
+      min-width: 0;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      direction: rtl;
+      text-align: right;
+      padding: 0;
+    }
+    .listing-title {
+      margin: 0;
+      color: #24242b;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.7;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .listing-details {
+      margin-top: auto;
+      color: #777983;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.75;
+    }
+    .listing-details div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .listing-details .highlight { color: var(--red); }
+    .favorite-button {
+      position: absolute;
+      left: 8px;
+      bottom: 7px;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #73747c;
+      background: rgba(255,255,255,.92);
+      font-size: 18px;
+      opacity: 0;
+      transition: opacity .15s;
+    }
+    .listing-card:hover .favorite-button, .favorite-button.is-saved { opacity: 1; }
+    .favorite-button.is-saved { color: var(--red); }
+    .empty-state {
+      grid-column: 1/-1;
+      padding: 48px 20px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .sidebar {
+      direction: rtl;
+      min-width: 0;
+      color: #565761;
+      position: sticky;
+      top: 88px;
+      max-height: calc(100vh - 104px);
+      overflow: auto;
+      scrollbar-width: none;
+    }
+    .sidebar::-webkit-scrollbar { display: none; }
+    .sidebar-title { margin: 1px 0 12px; color: #272830; font-size: 14px; font-weight: 500; }
+    .category-list { display: flex; flex-direction: column; gap: 0; }
+    .category-button {
+      width: 100%;
+      min-height: 39px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 1px;
+      background: transparent;
+      border: 0;
+      color: #71717a;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 400;
+    }
+    .category-button svg {
+      width: 21px; height: 21px; flex: 0 0 21px;
+      stroke: #777983; fill: none; stroke-width: 1.7;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .category-button.active { color: var(--red); }
+    .category-button.active svg { stroke: var(--red); }
+    .filters-block { margin-top: 14px; border-top: 1px solid #e1e1e5; }
+    .filter-line {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #e1e1e5;
+      color: #303139;
+      font-size: 14px;
+    }
+    .filter-line .muted { color: #a1a2aa; }
+    .filter-chevron { color: #a3a4ac; font-size: 22px; line-height: 1; }
+    .filter-inputs { display: flex; gap: 8px; padding: 12px 0 16px; }
+    .filter-inputs input, .filter-select {
+      width: 100%; height: 40px; min-width: 0;
+      padding: 0 10px;
+      color: #555660;
+      border: 1px solid #bfc0c8;
+      border-radius: 4px;
+      outline: none;
+      background: #fff;
+      font-size: 13px;
+    }
+    .filter-select { margin: 10px 0 12px; }
+    .filter-label { display: block; margin-top: 15px; font-size: 14px; color: #35363d; }
+    .check-row { display:flex; align-items:center; gap:8px; min-height:40px; color:#555660; font-size:14px; border-top:1px solid #ededf0; }
+    .check-row input { accent-color: var(--red); width:15px; height:15px; }
+
+    .bottom-nav { display: none; }
+
+    .overlay { position: fixed; inset: 0; z-index: 50; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.42); }
+    .overlay.show { display: flex; }
+    .sheet { width: min(620px,100%); max-height: 92vh; overflow: auto; padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 14px 14px 0 0; background: #fff; animation: sheet-up .18s ease-out; }
+    .sheet h2 { margin: 0 0 17px; font-size: 18px; font-weight: 500; }
+    .form-row { margin: 13px 0; }
+    .form-row label { display: block; margin-bottom: 6px; font-size: 13px; color: #44454c; }
+    .field { width: 100%; min-height: 45px; padding: 10px 12px; border: 1px solid #d9d9de; border-radius: 5px; outline: 0; background: #fff; font-size: 14px; }
+    .field:focus { border-color: #bd7777; }
+    textarea.field { min-height: 90px; resize: vertical; }
+    .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .upload { padding: 18px; border: 1px dashed #c8c8cf; border-radius: 5px; color: #767780; text-align: center; font-size: 13px; }
+    .upload input { display: none; }
+    .primary, .secondary { width: 100%; min-height: 46px; margin-top: 9px; border: 0; border-radius: 5px; font-size: 14px; }
+    .primary { background: var(--red); color: white; }
+    .secondary { background: #f1f1f2; color: #555660; }
+    .detail-sheet { width: min(650px,100%); padding: 0 0 22px; border-radius: 12px; overflow: hidden; background: #fff; }
+    .detail-photo { height: 280px; display: grid; place-items: center; background: #eee; font-size: 75px; }
+    .detail-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-content { padding: 18px 20px; }
+    .detail-content h2 { margin: 0 0 10px; font-size: 19px; }
+    .detail-price { margin-bottom: 11px; font-size: 18px; font-weight: 500; }
+    .detail-meta, .detail-description { color: #777983; font-size: 13px; line-height: 2; }
+    .detail-description { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .detail-actions { display: flex; gap: 10px; margin-top: 17px; }
+    .detail-actions button { flex: 1; min-height: 45px; border-radius: 5px; border: 0; background: var(--red); color: #fff; }
+    .detail-actions button:last-child { background: #f1f1f2; color: #555; }
+    .toast { position: fixed; z-index: 80; bottom: 22px; left: 50%; transform: translateX(-50%); display: none; padding: 10px 15px; border-radius: 5px; color: #fff; background: #2b2b31; font-size: 13px; white-space: nowrap; }
+    .toast.show { display: block; }
+    @keyframes sheet-up { from { transform: translateY(18px); opacity: .7; } to { transform: translateY(0); opacity: 1; } }
+
+    @media (min-width: 1366px) {
+      .listing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1365px) and (min-width: 981px) {
+      .nav-inner { gap: 16px; }
+      .top-left { gap: 17px; }
+      .top-right { gap: 13px; }
+      .page-layout { width: 100%; }
+      .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .photo { flex-basis: 122px; width: 122px; }
+    }
+    @media (max-width: 980px) {
+      .nav-inner { height: 60px; padding: 0 14px; gap: 12px; }
+      .topbar { height: 60px; }
+      .top-left .nav-link { display: none; }
+      .top-left { gap: 0; }
+      .top-search { height: 40px; min-width: 120px; }
+      .top-right { gap: 10px; }
+      .top-right-button { font-size: 13px; }
+      .brand { font-size: 26px; }
+      .page-layout { grid-template-columns: minmax(0,1fr) 245px; gap: 16px; padding: 24px 14px 30px; }
+      .listing-grid { grid-template-columns: 1fr; gap: 12px; }
+      .listing-card { height: 148px; min-height: 148px; padding: 10px; gap: 12px; }
+      .photo { flex-basis: 126px; width: 126px; height: 126px; }
+      .listing-title { font-size: 14px; }
+      .listing-details { font-size: 12px; }
+      .category-button { font-size: 13px; min-height: 37px; }
+    }
+    @media (max-width: 700px) {
+      body { padding-bottom: 68px; }
+      .nav-inner { padding: 0 14px; }
+      .top-left { display: none; }
+      .top-search { display: none; }
+      .top-right { flex: 1; justify-content: space-between; gap: 10px; }
+      .top-right-button { font-size: 12px; gap: 5px; }
+      .top-right-button.categories-top { display: none; }
+      .top-divider { height: 25px; }
+      .brand { font-size: 25px; }
+      .mobile-search { height: 42px; display: flex; align-items: center; gap: 10px; margin: 10px 14px 0; padding: 0 12px; border: 1px solid #ededf0; border-radius: 4px; background: #f4f4f5; direction: rtl; }
+      .mobile-search svg { width: 19px; height: 19px; stroke: #8c8d95; fill: none; }
+      .page-layout { display: block; width: 100%; padding: 20px 12px 24px; }
+      .sidebar { display: none; }
+      .main-heading { margin-bottom: 12px; }
+      .main-heading h1 { font-size: 13px; }
+      .listing-grid { grid-template-columns: 1fr; gap: 9px; }
+      .listing-card { height: 132px; min-height: 132px; padding: 9px; gap: 10px; border-radius: 4px; }
+      .photo { flex-basis: 112px; width: 112px; height: 112px; }
+      .photo-placeholder { font-size: 32px; }
+      .listing-title { font-size: 13px; line-height: 1.65; }
+      .listing-details { font-size: 11px; line-height: 1.75; }
+      .favorite-button { opacity: 1; width: 24px; height: 24px; }
+      .bottom-nav { position: fixed; z-index: 25; right: 0; bottom: 0; left: 0; display: flex; justify-content: center; padding: 7px 5px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid #e8e8eb; background: #fff; }
+      .bottom-nav-inner { width: min(580px,100%); display: flex; justify-content: space-around; align-items: center; }
+      .bottom-nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 50px; background: transparent; border: 0; color: #767780; font-size: 10px; }
+      .bottom-nav button b { font-size: 20px; line-height: 1.15; font-weight: 400; }
+      .bottom-nav button.active { color: var(--red); }
+      .bottom-nav button.add { margin-top: -20px; padding: 6px 14px; border-radius: 4px; background: var(--red); color: #fff; }
+      .bottom-nav button.add b { font-size: 22px; }
+      .toast { bottom: 78px; }
+      .overlay { align-items: flex-end; }
+      .detail-sheet { border-radius: 13px 13px 0 0; }
+      .detail-photo { height: 235px; }
+    }
+
+    .theme-toggle {
+      width: 38px; height: 38px; flex: 0 0 38px;
+      display: inline-grid; place-items: center;
+      border: 1px solid #dedee5; border-radius: 50%;
+      color: #c18b20; background: #f4f4f6;
+      padding: 0; transition: background .18s, border-color .18s, color .18s;
+    }
+    .theme-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    body[data-theme="dark"] {
+      --ink: #ededf1; --muted: #a7a7b1; --line: #383840; --soft: #292930;
+      color: var(--ink); background: #19191f;
+    }
+    body[data-theme="dark"] .topbar,
+    body[data-theme="dark"] .bottom-nav,
+    body[data-theme="dark"] .listing-card,
+    body[data-theme="dark"] .sheet,
+    body[data-theme="dark"] .detail-sheet,
+    body[data-theme="dark"] .sidebar,
+    body[data-theme="dark"] .overlay .sheet { background: #222229; color: var(--ink); }
+    body[data-theme="dark"] .nav-link,
+    body[data-theme="dark"] .top-right-button,
+    body[data-theme="dark"] .bottom-nav button { color: #c9c9d1; }
+    body[data-theme="dark"] .top-search,
+    body[data-theme="dark"] .mobile-search,
+    body[data-theme="dark"] .filter-select,
+    body[data-theme="dark"] .filter-inputs input,
+    body[data-theme="dark"] .field { background: #2c2c35; color: var(--ink); border-color: #41414b; }
+    body[data-theme="dark"] input::placeholder,
+    body[data-theme="dark"] textarea::placeholder { color: #a0a0aa; }
+    body[data-theme="dark"] .listing-card { border-color: #393943; }
+    body[data-theme="dark"] .listing-card:hover { border-color: #62626d; }
+    /* متن آگهی‌ها از رنگ متغیر استفاده می‌کند تا در تم شب محو نشود. */
+    body[data-theme="dark"] .listing-title { color: #f1f1f4; }
+    body[data-theme="dark"] .listing-details { color: #b8b8c2; }
+    body[data-theme="dark"] .listing-details .highlight { color: #e45a5a; }
+    body[data-theme="dark"] .detail-description,
+    body[data-theme="dark"] .detail-meta,
+    body[data-theme="dark"] .detail-price { color: #e1e1e7; }
+    body[data-theme="dark"] .main-heading h1,
+    body[data-theme="dark"] .listing-info,
+    body[data-theme="dark"] .muted,
+    body[data-theme="dark"] .filter-label,
+    body[data-theme="dark"] .sidebar-title { color: #b8b8c2; }
+    body[data-theme="dark"] .top-divider,
+    body[data-theme="dark"] .bottom-nav { border-color: #393943; }
+    body[data-theme="dark"] .photo,
+    body[data-theme="dark"] .photo-placeholder,
+    body[data-theme="dark"] .detail-photo { background: #30303a; }
+    body[data-theme="dark"] .category-button,
+    body[data-theme="dark"] .filter-line { color: var(--ink); }
+    body[data-theme="dark"] .category-button:hover,
+    body[data-theme="dark"] .category-button.active { background: #34303a; }
+    body[data-theme="dark"] .secondary { background: #34343d; color: var(--ink); border-color: #4a4a55; }
+    body[data-theme="dark"] .theme-toggle {
+      color: #f2c45c; background: #292932; border-color: #454550;
+      box-shadow: 0 1px 3px rgba(0,0,0,.2);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+    <div class="top-left">
+      <button class="post-button" id="headerAddBtn">ثبت آگهی</button>
+      <button class="nav-link" type="button" id="supportBtn">
+        پشتیبانی
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.2 1.1-2 1.5-2 3"/><path d="M12 17.5h.01"/></svg>
+      </button>
+      <button class="nav-link" type="button" id="messagesBtn">
+        چت و تماس
+        <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.5-.7L4 20l1.3-3.7A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/></svg>
+      </button>
+      <button class="nav-link" type="button" id="loginBtn">
+        رد و بدل من
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.4"/><path d="M5 20c.4-3.7 3.1-5.8 7-5.8s6.6 2.1 7 5.8"/></svg>
+      </button>
+    </div>
+
+    <label class="top-search">
+      <svg class="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.2 4.2"/></svg>
+      <input id="searchInputDesktop" placeholder="جستجو در همه آگهی‌ها" autocomplete="off" />
+    </label>
+
+    <div class="top-right">
+      <div class="brand">رد و بدل</div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="فعال‌کردن حالت شب" title="تغییر حالت شب و روز">
+        <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+      <span class="top-divider"></span>
+      <button class="top-right-button" id="cityBtn">
+        <svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+        <span id="cityLabel">کل ایران</span>
+      </button>
+      <button class="top-right-button categories-top" type="button" id="categoriesTopBtn">
+        <span>دسته‌ها</span><span style="font-size:17px;color:#777">⌄</span>
+      </button>
+    </div>
+    </div>
+  </header>
+
+  <div class="mobile-search">
+    <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.2 4.2"/></svg>
+    <input id="searchInputMobile" placeholder="جستجو در همه آگهی‌ها" autocomplete="off" />
+  </div>
+
+  <div class="page-layout">
+    <main class="main-content">
+      <div class="main-heading"><h1 id="listHeading">انواع آگهی‌ها و نیازمندی‌های کل ایران</h1></div>
+      <section class="listing-grid" id="listingGrid"></section>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-title">دسته‌ها</div>
+      <div class="category-list" id="categoriesDesktop">
+        <button class="category-button" data-cat="املاک"><svg viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9H3z"/><path d="M9 20v-6h6v6M17 8V4h3v6"/></svg>املاک</button>
+        <button class="category-button" data-cat="وسایل نقلیه"><svg viewBox="0 0 24 24"><path d="m3 14 2-6h14l2 6v5h-2v-2H5v2H3z"/><path d="M5 14h14M7 8l1.2-3h7.6L17 8"/><circle cx="7" cy="15" r="1"/><circle cx="17" cy="15" r="1"/></svg>وسایل نقلیه</button>
+        <button class="category-button" data-cat="کالای دیجیتال"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/></svg>کالای دیجیتال</button>
+        <button class="category-button" data-cat="خانه و آشپزخانه"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 8H9zM10 11v5M14 11v5M7 16h10l2 5H5z"/></svg>خانه و آشپزخانه</button>
+        <button class="category-button" data-cat="خدمات"><svg viewBox="0 0 24 24"><path d="M9 3v7M15 3v7M6 10h12v3a6 6 0 0 1-6 6v2M12 19v2"/></svg>خدمات</button>
+        <button class="category-button" data-cat="وسایل شخصی"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="3"/><path d="M10 6h4M10 18h4"/></svg>وسایل شخصی</button>
+        <button class="category-button" data-cat="سرگرمی و فراغت"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="3"/><path d="M8 8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3M8 14h.01M16 14h.01M12 11v6"/></svg>سرگرمی و فراغت</button>
+        <button class="category-button" data-cat="اجتماعی"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.3-3.7 2.4-5.6 6-5.6s5.7 1.9 6 5.6M15 15c3.5-.1 5.5 1.5 6 4"/></svg>اجتماعی</button>
+        <button class="category-button" data-cat="تجهیزات و صنعتی"><svg viewBox="0 0 24 24"><path d="M4 20V9l4 2V7l4 2V4h4v16zM16 12h4v8h-4"/><path d="M7 16h1M12 16h1"/></svg>تجهیزات و صنعتی</button>
+        <button class="category-button" data-cat="استخدام و کاریابی"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M9 7V4h6v3M3 12h18M10 12v2h4v-2"/></svg>استخدام و کاریابی</button>
+      </div>
+
+      <div class="filters-block">
+        <div class="filter-line"><span>محله</span><span class="muted" id="neighborhoodLabel">انتخاب</span><span class="filter-chevron">‹</span></div>
+        <select class="filter-select" id="neighborhoodFilter" aria-label="انتخاب شهر یا محله">
+          <option value="all">همه محله‌ها</option>
+          <option value="اهواز">اهواز</option>
+          <option value="سوسنگرد">سوسنگرد</option>
+          <option value="شادگان">شادگان</option>
+          <option value="حمیدیه">حمیدیه</option>
+        </select>
+        <div class="filter-label">قیمت (تومان)</div>
+        <div class="filter-inputs">
+          <input id="minPrice" type="number" min="0" placeholder="از" aria-label="حداقل قیمت" />
+          <input id="maxPrice" type="number" min="0" placeholder="تا" aria-label="حداکثر قیمت" />
+        </div>
+        <label class="check-row"><input id="photoOnly" type="checkbox" /> عکس‌دار</label>
+        <div class="filter-label">زمان انتشار آگهی</div>
+        <select class="filter-select" id="timeFilter" aria-label="زمان انتشار آگهی">
+          <option value="all">همه زمان‌ها</option>
+          <option value="لحظاتی پیش">لحظاتی پیش</option>
+          <option value="امروز">امروز</option>
+        </select>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="bottom-nav"><div class="bottom-nav-inner">
+    <button class="active" data-tab="home"><b>⌂</b>آگهی‌ها</button>
+    <button data-tab="saved"><b>♡</b>نشان‌شده‌ها</button>
+    <button class="add" id="addBtn"><b>＋</b>ثبت آگهی</button>
+    <button data-tab="messages"><b>▤</b>چت</button>
+    <button data-tab="profile"><b>◉</b>رد و بدل من</button>
+  </div></nav>
+
+  <div class="overlay" id="formOverlay"><div class="sheet">
+    <h2>ثبت آگهی</h2>
+    <form id="adForm">
+      <div class="form-row"><label for="adTitle">عنوان آگهی *</label><input class="field" id="adTitle" required maxlength="65" placeholder="مثلاً گوشی سامسونگ تمیز" /></div>
+      <div class="two-columns">
+        <div class="form-row"><label for="adCategory">دسته‌بندی *</label><select class="field" id="adCategory" required><option value="">انتخاب کنید</option><option>املاک</option><option>وسایل نقلیه</option><option>کالای دیجیتال</option><option>خانه و آشپزخانه</option><option>خدمات</option><option>وسایل شخصی</option><option>سرگرمی و فراغت</option><option>تجهیزات و صنعتی</option><option>استخدام و کاریابی</option></select></div>
+        <div class="form-row"><label for="adPrice">قیمت (تومان) *</label><input class="field" id="adPrice" type="number" min="0" required placeholder="مثلاً ۱۵۰۰۰۰۰۰" /></div>
+      </div>
+      <div class="two-columns">
+        <div class="form-row"><label for="adCity">شهر</label><input class="field" id="adCity" value="سوسنگرد" placeholder="نام شهر" /></div>
+        <div class="form-row"><label for="adPhone">شماره تماس</label><input class="field" id="adPhone" inputmode="tel" placeholder="09xxxxxxxxx" /></div>
+      </div>
+      <div class="form-row"><label for="adDesc">توضیحات</label><textarea class="field" id="adDesc" maxlength="600" placeholder="وضعیت کالا، ویژگی‌ها و توضیحات..."></textarea></div>
+      <div class="form-row"><label class="upload" for="adImage">＋ انتخاب تصویر از دستگاه<input id="adImage" type="file" accept="image/*" /></label><div id="imageName" style="font-size:12px;color:#888;margin-top:7px"></div></div>
+      <button class="primary" type="submit">ثبت آگهی</button>
+      <button class="secondary" type="button" id="cancelForm">انصراف</button>
+    </form>
+  </div></div>
+  <div class="overlay" id="detailOverlay"><div class="detail-sheet" id="detailSheet"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const sampleAds = [
+      {id:1,title:'اجاره سویت',category:'املاک',price:100000,pricePrefix:'از',city:'دزفول',time:'لحظاتی پیش',emoji:'🏠',photoCount:0,extra:'۱ اتاق، تا ۳ نفر',promo:'پله شده',desc:'سوئیت تمیز و مرتب، مناسب اقامت کوتاه‌مدت.',image:'./demo-images/suite.webp'},
+      {id:2,title:'تلویزیون',category:'کالای دیجیتال',price:4000000,city:'اردبیل',time:'لحظاتی پیش',emoji:'📺',photoCount:0,extra:'در حد نو',desc:'تلویزیون سالم و تمیز، امکان تست حضوری.',image:'./demo-images/tv.webp'},
+      {id:3,title:'کلاه کاسکت',category:'وسایل نقلیه',price:1500000,city:'زاهدان',time:'لحظاتی پیش',emoji:'🪖',photoCount:0,extra:'',desc:'کلاه کاسکت سالم و کم‌کارکرد.',image:'./demo-images/helmet.webp'},
+      {id:4,title:'شمال هروی / ۱۳۵متر ۳خواب / فول امکانات',category:'املاک',price:74000000000,city:'تهران',time:'امروز',emoji:'🏠',photoCount:0,extra:'',seller:'آژانس املاک بزرگ ماکان',desc:'واحد مسکونی با امکانات کامل.',image:'./demo-images/livingroom.webp'},
+      {id:5,title:'۱۱۸متر ۱۰ساله پیامبر مرکزی',category:'املاک',price:52500000000,city:'تهران',time:'امروز',emoji:'🏢',photoCount:0,extra:'',seller:'دپارتمان املاک دیار',desc:'آپارتمان در موقعیت مرکزی تهران.',image:'./demo-images/lobby.webp'},
+      {id:6,title:'فاز ۱۱ پردیس طبقه ۸ جنوبی غرق نور کلید عرصه تسویه',category:'املاک',price:9000000000,city:'پردیس',time:'لحظاتی پیش',emoji:'🌆',photoCount:0,extra:'',promo:'نردبان شده',desc:'واحد مسکونی با چشم‌انداز باز.',image:'./demo-images/building.webp'},
+      {id:7,title:'دلر هیلتی بتن کن 7 کیلویی',category:'تجهیزات و صنعتی',price:17500000,city:'تهران',time:'لحظاتی پیش',emoji:'🧰',photoCount:0,extra:'در حد نو',desc:'دریل بتن‌کن با لوازم جانبی.',image:'./demo-images/tool.webp'},
+      {id:8,title:'۲۰۷ پانوراما',category:'وسایل نقلیه',price:3540000000,city:'مشهد',time:'لحظاتی پیش',emoji:'🚘',photoCount:0,extra:'۰ کیلومتر',desc:'خودروی سالم و آماده بازدید.',image:'./demo-images/car.webp'},
+      {id:9,title:'فنچ زیرا',category:'سرگرمی و فراغت',price:10000000,city:'بندر ماهشهر',time:'لحظاتی پیش',emoji:'🐦',photoCount:0,extra:'',desc:'فنچ و قفس تمیز و سالم.',image:'./demo-images/bird.webp'},
+      {id:10,title:'سامسونگ a 51 تمیز',category:'کالای دیجیتال',price:33000000,city:'مشهد',time:'لحظاتی پیش',emoji:'📱',photoCount:2,extra:'کارکرده',desc:'گوشی سالم و تمیز.'},
+      {id:11,title:'خانه',category:'املاک',price:5500000000,city:'سمیرم',time:'لحظاتی پیش',emoji:'🏡',photoCount:3,extra:'',promo:'نردبان شده',desc:'ملک مسکونی برای فروش.'},
+      {id:12,title:'آپارتمان ۷۸ متری / فاز سه / سند / پارکینگ سندی',category:'املاک',price:9700000000,city:'اندیشه',time:'امروز',emoji:'🏢',photoCount:3,extra:'',seller:'املاک بزرگ سیناگروه',desc:'آپارتمان دارای سند و پارکینگ.'},
+      {id:13,title:'کوییک R سفیدمشکی پارس خودرویی',category:'وسایل نقلیه',price:1650000000,city:'قرچک',time:'لحظاتی پیش',emoji:'🚗',photoCount:13,extra:'۸۲,۰۰۰ کیلومتر',desc:'خودروی تمیز با کارکرد ۸۲ هزار کیلومتر.'},
+      {id:14,title:'برنج هاشمی معطر و مجلسی',category:'خانه و آشپزخانه',price:410000,city:'زنجان',time:'لحظاتی پیش',emoji:'🌾',photoCount:1,extra:'فروشگاه · ارسال از زنجان',promo:'نردبان شده',desc:'برنج هاشمی معطر و مجلسی.'},
+      {id:15,title:'مبل راحتی',category:'خانه و آشپزخانه',price:20000000,city:'شادگان',time:'لحظاتی پیش',emoji:'🛋️',photoCount:1,extra:'کارکرده',desc:'مبل راحتی کارکرده.'}
+    ];
+    let ads = JSON.parse(localStorage.getItem('bazaar_ads_v3') || 'null') || sampleAds;
+    let favorites = JSON.parse(localStorage.getItem('bazaar_favs_v3') || '[]');
+    let activeCat = 'همه';
+    let tab = 'home';
+    let selectedImage = '';
+    let currentCity = localStorage.getItem('bazaar_city_v3') || 'کل ایران';
+    const $ = id => document.getElementById(id);
+    const money = n => Number(n) === 0 ? 'توافقی' : Number(n).toLocaleString('fa-IR') + ' تومان';
+    function save() {
+      localStorage.setItem('bazaar_ads_v3', JSON.stringify(ads));
+      localStorage.setItem('bazaar_favs_v3', JSON.stringify(favorites));
+      localStorage.setItem('bazaar_city_v3', currentCity);
+    }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function getSearch() { return ($('searchInputMobile').value || $('searchInputDesktop').value || '').trim().toLowerCase(); }
+    function photoMarkup(ad) {
+      return `<div class="photo">${ad.image ? `<img class="${ad.id === 2 ? 'contain-image' : ''}" src="${ad.image}" alt="${esc(ad.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">` : ''}<div class="photo-placeholder" style="${ad.image ? 'display:none' : ''}">${ad.emoji || '📦'}</div>${!ad.image && ad.photoCount ? `<span class="photo-count"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.4-2h7.2L17 8h3v10H4z"/><circle cx="12" cy="13" r="3"/></svg>${ad.photoCount.toLocaleString('fa-IR')}</span>` : ''}</div>`;
+    }
+    function render() {
+      const q = getSearch();
+      const min = Number($('minPrice').value || 0);
+      const max = Number($('maxPrice').value || 0);
+      const neighborhood = $('neighborhoodFilter').value;
+      const photoOnly = $('photoOnly')?.checked || false;
+      const timeFilter = $('timeFilter')?.value || 'all';
+      let list = ads.filter(a =>
+        (activeCat === 'همه' || a.category === activeCat) &&
+        (!q || (a.title + ' ' + a.city + ' ' + a.category).toLowerCase().includes(q)) &&
+        (tab !== 'saved' || favorites.includes(a.id)) &&
+        (currentCity === 'کل ایران' || a.city === currentCity) &&
+        (neighborhood === 'all' || a.city === neighborhood) &&
+        (min === 0 || a.price >= min) &&
+        (max === 0 || a.price <= max) &&
+        (!photoOnly || Boolean(a.photoCount || a.image)) &&
+        (timeFilter === 'all' || a.time === timeFilter)
+      );
+      $('listHeading').textContent = tab === 'saved' ? 'آگهی‌های نشان‌شده' : activeCat === 'همه' ? 'انواع آگهی‌ها و نیازمندی‌های ' + currentCity : activeCat + ' در ' + currentCity;
+      $('listingGrid').innerHTML = list.length ? list.map(a => `
+        <article class="listing-card" data-id="${a.id}">
+          ${photoMarkup(a)}
+          <div class="listing-info">
+            <h2 class="listing-title">${esc(a.title)}</h2>
+            <div class="listing-details">
+              ${a.extra ? `<div>${esc(a.extra)}</div>` : ''}
+              <div>${a.pricePrefix ? esc(a.pricePrefix) + ' ' : ''}${money(a.price)}</div>
+              <div>${a.promo ? `<span class="highlight">${esc(a.promo)}</span> ` : ''}${esc(a.seller || ((a.time || 'لحظاتی پیش') + ' در ' + (a.city || 'ایران')))}</div>
+            </div>
+          </div>
+          <button class="favorite-button ${favorites.includes(a.id) ? 'is-saved' : ''}" data-fav="${a.id}" aria-label="نشان کردن">${favorites.includes(a.id) ? '♥' : '♡'}</button>
+        </article>`).join('') : '<div class="empty-state">آگهی‌ای با این مشخصات پیدا نشد.</div>';
+      document.querySelectorAll('[data-cat]').forEach(el => el.classList.toggle('active', el.dataset.cat === activeCat));
+      $('cityLabel').textContent = currentCity;
+      $('neighborhoodLabel').textContent = neighborhood === 'all' ? 'انتخاب' : neighborhood;
+    }
+    function toast(message) {
+      $('toast').textContent = message;
+      $('toast').classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2200);
+    }
+    function openForm() { $('formOverlay').classList.add('show'); }
+    function closeForm() { $('formOverlay').classList.remove('show'); }
+    function chooseCity() {
+      const value = prompt('نام شهر را وارد کن یا «کل ایران» بنویس:', currentCity);
+      if (value !== null) { currentCity = value.trim() || 'کل ایران'; save(); render(); }
+    }
+    function openDetail(id) {
+      const ad = ads.find(x => x.id === id);
+      if (!ad) return;
+      $('detailSheet').innerHTML = `
+        <div class="detail-photo">${ad.image ? `<img src="${ad.image}" alt="">` : esc(ad.emoji || '📦')}</div>
+        <div class="detail-content">
+          <h2>${esc(ad.title)}</h2>
+          <div class="detail-price">${money(ad.price)}</div>
+          <div class="detail-meta">${esc(ad.city || '')} · ${esc(ad.time || 'لحظاتی پیش')} · ${esc(ad.category || '')}</div>
+          <div class="detail-description">${esc(ad.desc || 'توضیحی برای این آگهی ثبت نشده است.')}</div>
+          <div class="detail-actions"><button id="contactBtn">اطلاعات تماس</button><button id="detailFav">${favorites.includes(ad.id) ? '♥ نشان‌شده' : '♡ نشان کردن'}</button></div>
+        </div>`;
+      $('detailOverlay').classList.add('show');
+      $('detailFav').onclick = () => toggleFavorite(ad.id);
+      $('contactBtn').onclick = () => ad.phone ? location.href = 'tel:' + ad.phone : toast('شماره تماس برای این آگهی ثبت نشده است.');
+    }
+    function toggleFavorite(id) {
+      favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
+      save(); render();
+      if ($('detailOverlay').classList.contains('show')) $('detailFav').textContent = favorites.includes(id) ? '♥ نشان‌شده' : '♡ نشان کردن';
+      toast(favorites.includes(id) ? 'به نشان‌شده‌ها اضافه شد.' : 'از نشان‌شده‌ها حذف شد.');
+    }
+    $('listingGrid').addEventListener('click', e => {
+      const favorite = e.target.closest('[data-fav]');
+      if (favorite) { e.stopPropagation(); toggleFavorite(Number(favorite.dataset.fav)); return; }
+      const card = e.target.closest('[data-id]');
+      if (card) openDetail(Number(card.dataset.id));
+    });
+    function categoryClick(e) {
+      const button = e.target.closest('[data-cat]');
+      if (!button) return;
+      activeCat = button.dataset.cat;
+      render();
+    }
+    $('categoriesDesktop').addEventListener('click', categoryClick);
+    $('searchInputDesktop').addEventListener('input', e => { $('searchInputMobile').value = e.target.value; render(); });
+    $('searchInputMobile').addEventListener('input', e => { $('searchInputDesktop').value = e.target.value; render(); });
+    $('cityBtn').onclick = chooseCity;
+    $('headerAddBtn').onclick = openForm;
+    $('addBtn').onclick = openForm;
+    $('cancelForm').onclick = closeForm;
+    $('categoriesTopBtn').onclick = () => document.querySelector('.sidebar').scrollIntoView({behavior:'smooth',block:'start'});
+    $('supportBtn').onclick = () => toast('بخش پشتیبانی در نسخه بعدی فعال می‌شود.');
+    $('messagesBtn').onclick = () => toast('بخش چت پس از اتصال کاربران فعال می‌شود.');
+    $('loginBtn').onclick = () => toast('حساب کاربری پس از اتصال تلگرام فعال می‌شود.');
+    $('neighborhoodFilter').addEventListener('change', render);
+    $('minPrice').addEventListener('input', render);
+    $('maxPrice').addEventListener('input', render);
+    $('photoOnly').addEventListener('change', render);
+    $('timeFilter').addEventListener('change', render);
+    $('formOverlay').addEventListener('click', e => { if (e.target === $('formOverlay')) closeForm(); });
+    $('detailOverlay').addEventListener('click', e => { if (e.target === $('detailOverlay')) $('detailOverlay').classList.remove('show'); });
+    $('adImage').onchange = e => {
+      const file = e.target.files[0]; if (!file) return;
+      if (file.size > 2 * 1024 * 1024) { toast('حجم تصویر باید کمتر از ۲ مگابایت باشد.'); e.target.value = ''; return; }
+      const reader = new FileReader();
+      reader.onload = () => { selectedImage = reader.result; $('imageName').textContent = 'تصویر انتخاب شد: ' + file.name; };
+      reader.readAsDataURL(file);
+    };
+    $('adForm').onsubmit = e => {
+      e.preventDefault();
+      const ad = {id:Date.now(),title:$('adTitle').value.trim(),category:$('adCategory').value,price:Number($('adPrice').value),city:$('adCity').value.trim() || 'سوسنگرد',phone:$('adPhone').value.trim(),desc:$('adDesc').value.trim(),image:selectedImage,emoji:'📦',photoCount:selectedImage ? 1 : 0,time:'لحظاتی پیش'};
+      ads.unshift(ad); save(); render(); e.target.reset(); $('adCity').value = 'سوسنگرد'; selectedImage = ''; $('imageName').textContent = ''; closeForm(); toast('آگهی در این دستگاه ثبت شد.');
+    };
+    document.querySelectorAll('.bottom-nav button[data-tab]').forEach(button => button.onclick = () => {
+      tab = button.dataset.tab;
+      document.querySelectorAll('.bottom-nav button').forEach(item => item.classList.toggle('active', item === button));
+      if (tab === 'messages' || tab === 'profile') { toast(tab === 'messages' ? 'بخش چت در نسخه بعدی فعال می‌شود.' : 'حساب کاربری در نسخه بعدی فعال می‌شود.'); tab = 'home'; document.querySelector('[data-tab="home"]').classList.add('active'); return; }
+      render();
+    });
+
+    const savedTheme = localStorage.getItem('radobadal_theme_v1') || 'light';
+    function applyTheme(theme) {
+      document.body.dataset.theme = theme;
+      $('themeIcon').innerHTML = theme === 'dark'
+        ? '<path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+      $('themeToggle').setAttribute('aria-label', theme === 'dark' ? 'فعال‌کردن حالت روز' : 'فعال‌کردن حالت شب');
+      $('themeColorMeta').setAttribute('content', theme === 'dark' ? '#19191f' : '#ffffff');
+      localStorage.setItem('radobadal_theme_v1', theme);
+    }
+    applyTheme(savedTheme);
+    $('themeToggle').onclick = () => applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
+
+    if (window.Telegram?.WebApp) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
+    render();
+  </script>
+</body>
+</html>
