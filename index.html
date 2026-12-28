@@ -655,6 +655,52 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    // اتصال به پروژه Supabase
+    const SUPABASE_URL = "https://aetwdhhwfjwtmyhlhnrr.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_S_3aXsmUTPxk-DXNvxUABQ_ptPAQr2Y";
+
+    async function radobadalRequest(action, extra = {}) {
+      const initData = window.Telegram?.WebApp?.initData || "";
+      if (!initData) {
+        throw new Error("اطلاعات تلگرام پیدا نشد. برنامه را از داخل تلگرام باز کن.");
+      }
+
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/radobadal-api`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({ action, initData, ...extra })
+      });
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error(`پاسخ سرور قابل خواندن نیست (HTTP ${response.status}).`);
+      }
+
+      if (!response.ok) {
+        throw new Error(result?.error || result?.message || `خطای سرور: HTTP ${response.status}`);
+      }
+      if (result?.success === false) {
+        throw new Error(result?.error || result?.message || "درخواست توسط سرور تأیید نشد.");
+      }
+      return result;
+    }
+
+    async function testSupabaseConnection() {
+      try {
+        const result = await radobadalRequest("me");
+        console.log("SUPABASE CONNECTED:", result);
+        console.log("اتصال Supabase موفق بود.");
+      } catch (error) {
+        console.error("SUPABASE ERROR:", error);
+        console.error("خطا در اتصال: " + error.message);
+      }
+    }
+
     const sampleAds = [
       {id:1,title:'اجاره سویت',category:'املاک',price:100000,pricePrefix:'از',city:'دزفول',time:'لحظاتی پیش',emoji:'🏠',photoCount:0,extra:'۱ اتاق، تا ۳ نفر',promo:'پله شده',desc:'سوئیت تمیز و مرتب، مناسب اقامت کوتاه‌مدت.',image:'./demo-images/suite.webp'},
       {id:2,title:'تلویزیون',category:'کالای دیجیتال',price:4000000,city:'اردبیل',time:'لحظاتی پیش',emoji:'📺',photoCount:0,extra:'در حد نو',desc:'تلویزیون سالم و تمیز، امکان تست حضوری.',image:'./demo-images/tv.webp'},
@@ -822,7 +868,11 @@
     applyTheme(savedTheme);
     $('themeToggle').onclick = () => applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
 
-    if (window.Telegram?.WebApp) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
+    if (window.Telegram?.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+      testSupabaseConnection();
+    }
     render();
   </script>
 </body>
