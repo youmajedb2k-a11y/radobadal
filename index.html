@@ -656,7 +656,7 @@
 
   <script>
     // Supabase project connection (publishable key is intended for browser use).
-    const SUPABASE_URL = "https://aetwdhhwfjwtmyhlhnrr.supabase.co";
+    const SUPABASE_URL = "https://aetwdhhwfjwtmylhlnrr.supabase.co";
     const SUPABASE_KEY = "sb_publishable_S_3aXsmUTPxk-DXNvxUABQ_ptPAQr2Y";
 
     async function radobadalRequest(action, extra = {}) {
@@ -674,8 +674,7 @@
           credentials: "omit",
           headers: {
             "Content-Type": "application/json",
-            "apikey": SUPABASE_KEY,
-            "Authorization": `Bearer ${SUPABASE_KEY}`
+            "apikey": SUPABASE_KEY
           },
           body: JSON.stringify({ action, initData, ...extra })
         });
