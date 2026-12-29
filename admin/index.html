@@ -35,19 +35,16 @@
       <div class="brand"><div class="logo">ر</div><div><h1>پنل مدیریت رد و بدل</h1><p>مدیریت و بررسی آگهی‌ها</p></div></div>
       <div class="header-actions"><button class="btn" id="refreshBtn">↻ بروزرسانی</button><button class="btn" id="logoutBtn">خروج</button></div>
     </header>
-
     <section class="notice" id="connectionNotice">
       <strong>اتصال مدیریتی هنوز فعال نشده است.</strong>
       رابط پنل آماده است؛ عملیات مدیریتی تا زمان نصب API امن در Edge Function فعال نخواهد شد. تا آن زمان این صفحه هیچ تغییری در آگهی‌ها ایجاد نمی‌کند.
     </section>
-
     <section class="stats">
       <article class="stat"><div class="label">کل آگهی‌ها</div><div class="num" id="totalCount">—</div></article>
       <article class="stat pending"><div class="label">در انتظار بررسی</div><div class="num" id="pendingCount">—</div></article>
       <article class="stat approved"><div class="label">تأییدشده</div><div class="num" id="approvedCount">—</div></article>
       <article class="stat rejected"><div class="label">ردشده</div><div class="num" id="rejectedCount">—</div></article>
     </section>
-
     <section class="panel">
       <div class="toolbar">
         <nav class="tabs" aria-label="فیلتر وضعیت">
@@ -62,18 +59,16 @@
       <div class="list" id="adsList"><div class="loading">برای اتصال این پنل به سرور، ابتدا باید API مدیریتی امن نصب شود.</div></div>
     </section>
   </main>
-
   <div class="modal-backdrop" id="rejectModal" role="dialog" aria-modal="true" aria-labelledby="rejectTitle">
     <div class="modal"><h2 id="rejectTitle">رد آگهی</h2><p id="rejectAdTitle"></p><textarea id="rejectReason" placeholder="دلیل رد آگهی را بنویسید..."></textarea><div class="modal-actions"><button class="btn" id="cancelReject">انصراف</button><button class="btn primary" id="confirmReject">ثبت رد آگهی</button></div></div>
   </div>
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true"><div class="modal"><h2>جزئیات آگهی</h2><div id="detailContent"></div><div class="modal-actions"><button class="btn" id="closeDetail">بستن</button></div></div></div>
-
   <script>
     // Same Supabase project as the public Radobadal app. Publishable key is public by design.
     const SUPABASE_URL = "https://aetwdhhwfjwtmyhlhnrr.supabase.co";
     const SUPABASE_KEY = "sb_publishable_S_3aXsmUTPxk-DXNvxUABQ_ptPAQr2Y";
     const API_URL = `${SUPABASE_URL}/functions/v1/radobadal-api`;
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     let accessToken = null;
     let ads = [];
     let activeFilter = 'pending';
@@ -185,12 +180,12 @@
     $('cancelReject').onclick = () => $('rejectModal').classList.remove('show');
     $('closeDetail').onclick = () => $('detailModal').classList.remove('show');
     $('refreshBtn').onclick = loadAds;
-    $('logoutBtn').onclick = async () => { await supabase.auth.signOut(); accessToken = null; $('adminApp').hidden = true; $('loginPanel').hidden = false; };
+    $('logoutBtn').onclick = async () => { await supabaseClient.auth.signOut(); accessToken = null; $('adminApp').hidden = true; $('loginPanel').hidden = false; };
     $('loginForm').onsubmit = async event => {
       event.preventDefault();
       const button = $('loginBtn'); button.disabled = true; button.textContent = 'در حال ورود...'; $('loginError').textContent = '';
       try {
-        const {data, error} = await supabase.auth.signInWithPassword({email:$('email').value.trim(), password:$('password').value});
+        const {data, error} = await supabaseClient.auth.signInWithPassword({email:$('email').value.trim(), password:$('password').value});
         if (error) throw error;
         accessToken = data.session?.access_token;
         if (!accessToken) throw new Error('نشست ورود از Supabase دریافت نشد.');
@@ -207,7 +202,7 @@
     });
 
     (async function initAuth(){
-      const {data} = await supabase.auth.getSession();
+      const {data} = await supabaseClient.auth.getSession();
       if (data.session?.access_token) {
         accessToken = data.session.access_token;
         $('loginPanel').hidden = true; $('adminApp').hidden = false;
